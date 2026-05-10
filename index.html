@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonScan – Know Your Carbon Footprint</title>
+  <meta name="description" content="CarbonScan lets you instantly scan any product and see its carbon footprint and eco-score. Make greener choices, one scan at a time." />
+  <meta property="og:title" content="CarbonScan" />
+  <meta property="og:description" content="Scan products. See their carbon footprint. Make greener choices." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0d1f15" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1f15;
+      --bg2:       #122019;
+      --surface:   #1a2e20;
+      --border:    #254030;
+      --green:     #4ade80;
+      --green-dim: #2d7a4f;
+      --text:      #e8f5ec;
+      --muted:     #8aab96;
+      --accent:    #a3e635;
+      --serif:     'DM Serif Display', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,31,21,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: var(--green);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(74,222,128,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(74,222,128,.12);
+      border: 1px solid rgba(74,222,128,.25);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--text);
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 22px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color .2s, background .2s;
+    }
+
+    .app-badge:hover {
+      border-color: var(--green-dim);
+      background: rgba(74,222,128,.07);
+    }
+
+    .app-badge svg { width: 20px; height: 20px; fill: var(--text); }
+
+    /* ── MOCKUP ── */
+    .mockup-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 56px auto 0;
+      max-width: 360px;
+    }
+
+    .phone {
+      width: 260px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 40px;
+      padding: 24px 18px;
+      box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(74,222,128,.08);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 80px; height: 22px;
+      background: var(--bg);
+      border-radius: 12px;
+      margin: 0 auto 18px;
+    }
+
+    .scan-ui {
+      background: var(--bg2);
+      border-radius: 20px;
+      padding: 16px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scan-header {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .scan-viewfinder {
+      background: rgba(74,222,128,.04);
+      border: 1.5px dashed rgba(74,222,128,.3);
+      border-radius: 14px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 16px; right: 16px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      animation: scanline 2s ease-in-out infinite;
+    }
+
+    @keyframes scanline {
+      0%   { top: 20%; opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { top: 80%; opacity: 0; }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-icon {
+      width: 36px; height: 36px;
+      background: rgba(74,222,128,.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .product-info { flex: 1; min-width: 0; }
+    .product-name { font-size: 12px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-brand { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+    .eco-grade {
+      font-size: 18px; font-weight: 700;
+      font-family: var(--serif);
+      color: var(--green);
+    }
+
+    .compare-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .compare-chip {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .compare-chip .grade { font-size: 16px; font-weight: 700; font-family: var(--serif); }
+    .compare-chip .grade.a { color: #4ade80; }
+    .compare-chip .grade.b { color: #a3e635; }
+    .compare-chip .grade.c { color: #facc15; }
+    .compare-chip .label  { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+    /* ── RATINGS ── */
+    .ratings {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      padding: 48px 24px;
+      flex-wrap: wrap;
+    }
+
+    .rating-item { text-align: center; }
+    .rating-score { font-family: var(--serif); font-size: 2rem; color: var(--green); }
+    .rating-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* ── REVIEWS ── */
+    .reviews-section {
+      padding: 0 24px 80px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .review-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+    .review-body  { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+    .review-author { font-size: 12px; color: var(--muted); }
+    .review-author strong { color: var(--text); }
+
+    /* ── FEATURES ── */
+    .features-section {
+      padding: 40px 24px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      transition: background .2s;
+    }
+
+    .feature:hover { background: rgba(74,222,128,.05); }
+    .feature:first-child { border-radius: 16px 0 0 0; }
+    .feature:nth-child(3) { border-radius: 0 16px 0 0; }
+    .feature:nth-last-child(3) { border-radius: 0 0 0 16px; }
+    .feature:last-child { border-radius: 0 0 16px 0; }
+
+    .feature-icon { font-size: 24px; margin-bottom: 12px; }
+    .feature-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .feature-desc  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 60px 24px 80px;
+      position: relative;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(74,222,128,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .footer-col { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-copy {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 16px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero > * { animation: fadeUp .6s ease both; }
+    .hero .eyebrow       { animation-delay: .05s; }
+    .hero h1             { animation-delay: .15s; }
+    .hero .hero-sub      { animation-delay: .25s; }
+    .hero .badge-row     { animation-delay: .35s; }
+    .mockup-wrap         { animation: fadeUp .8s .45s ease both; }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 20px; }
+      footer { grid-template-columns: 1fr 1fr; padding: 24px 20px; }
+      .footer-copy { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-icon">🌿</span>
+    CarbonScan
+  </a>
+  <ul class="nav-links">
+    <li><a href="mailto:carbonscanfootprint@gmail.com">Contact</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">🌍 Eco-score at a glance</span>
+  <h1>Scan products.<br><em>Know their impact.</em></h1>
+  <p class="hero-sub">
+    Point your camera at any product and instantly see its carbon footprint and eco-score. Compare alternatives and make greener choices, one scan at a time.
+  </p>
+  <div class="badge-row">
+    <a href="#" class="app-badge">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      App Store
+    </a>
+    <a href="#" class="app-badge">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.18 23.76c.3.17.64.22.98.14l13.2-7.62-2.82-2.83-11.36 10.31zm-1.7-20.1C1.2 4 1 4.5 1 5.14v13.72c0 .64.2 1.14.49 1.48l.08.07 7.69-7.69v-.18L1.56 3.59l-.08.07zM20.49 10.7l-2.78-1.6-3.14 3.14 3.14 3.14 2.8-1.62c.8-.46.8-1.6-.02-2.06zM4.16.25L17.35 7.86l-2.82 2.82L3.17.39C3.51.3 3.86.35 4.16.25z"/></svg>
+      Google Play
+    </a>
+  </div>
+</section>
+
+<!-- PHONE MOCKUP -->
+<div class="mockup-wrap">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="scan-ui">
+      <div class="scan-header">Scan a product</div>
+      <div class="scan-viewfinder">
+        📷
+        <div class="scan-line"></div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🥛</div>
+        <div class="product-info">
+          <div class="product-name">Organic Oat Milk</div>
+          <div class="product-brand">Oatly · 1L</div>
+        </div>
+        <div class="eco-grade">A</div>
+      </div>
+      <div class="scan-header" style="margin-top:4px">Compare alternatives</div>
+      <div class="compare-row">
+        <div class="compare-chip">
+          <div class="grade a">A</div>
+          <div class="label">Oat Milk</div>
+        </div>
+        <div class="compare-chip">
+          <div class="grade b">B</div>
+          <div class="label">Soy Milk</div>
+        </div>
+        <div class="compare-chip">
+          <div class="grade c">C</div>
+          <div class="label">Cow Milk</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RATINGS -->
+<div class="ratings">
+  <div class="rating-item">
+    <div class="rating-score">Free</div>
+    <div class="rating-label">No subscription, ever</div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-score">0</div>
+    <div class="rating-label">Data collected about you</div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-score">A–E</div>
+    <div class="rating-label">Eco-score grades at a glance</div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <p class="section-label">Why people love CarbonScan</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <p class="review-title">Finally, a simple way to check</p>
+      <p class="review-body">I always wanted to know which products were better for the planet but the research took forever. CarbonScan does it in seconds.</p>
+      <p class="review-author"><strong>🇬🇧 Sarah M.</strong></p>
+    </div>
+    <div class="review-card">
+      <p class="review-title">Changed how I shop</p>
+      <p class="review-body">I scan things before I put them in my basket now. It's become second nature and I've genuinely changed a lot of my regular buys.</p>
+      <p class="review-author"><strong>🇩🇪 Jonas K.</strong></p>
+    </div>
+    <div class="review-card">
+      <p class="review-title">Love the compare feature</p>
+      <p class="review-body">Being able to compare products side by side is brilliant. Didn't realise how much difference there was between brands until I started scanning.</p>
+      <p class="review-author"><strong>🇺🇸 Maya R.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <p class="section-label">Everything you need</p>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">📷</div>
+      <p class="feature-title">Barcode Scanner</p>
+      <p class="feature-desc">Point and scan any product barcode to instantly retrieve its eco-score and carbon data.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌿</div>
+      <p class="feature-title">Eco-Score Grades</p>
+      <p class="feature-desc">Clear A–E grades powered by Open Food Facts data, so you can see impact at a glance.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚖️</div>
+      <p class="feature-title">Compare Products</p>
+      <p class="feature-desc">See how alternatives stack up side by side and make the greener choice with confidence.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🕓</div>
+      <p class="feature-title">Recent Scans</p>
+      <p class="feature-desc">Your scan history is saved locally on your device — private, fast, and always available.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">❤️</div>
+      <p class="feature-title">Favourites</p>
+      <p class="feature-desc">Save products you buy regularly so you can check them anytime without re-scanning.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <p class="feature-title">Privacy First</p>
+      <p class="feature-desc">All your data stays on your phone. No account required, no tracking, no data collection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Start scanning today</h2>
+  <p>Free to download. No account needed.</p>
+  <div class="badge-row">
+    <a href="#" class="app-badge">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;fill:currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App Store
+    </a>
+    <a href="#" class="app-badge">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;fill:currentColor"><path d="M3.18 23.76c.3.17.64.22.98.14l13.2-7.62-2.82-2.83-11.36 10.31zm-1.7-20.1C1.2 4 1 4.5 1 5.14v13.72c0 .64.2 1.14.49 1.48l.08.07 7.69-7.69v-.18L1.56 3.59l-.08.07zM20.49 10.7l-2.78-1.6-3.14 3.14 3.14 3.14 2.8-1.62c.8-.46.8-1.6-.02-2.06zM4.16.25L17.35 7.86l-2.82 2.82L3.17.39C3.51.3 3.86.35 4.16.25z"/></svg>
+      Get it on Google Play
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-col">
+    <a href="mailto:carbonscanfootprint@gmail.com">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="tos.html">Terms of Service</a>
+  </div>
+  <div class="footer-col">
+    <a href="#">App Store</a>
+    <a href="#">Google Play</a>
+  </div>
+  <div class="footer-col" style="text-align:right">
+    <a href="https://www.openfoodfacts.org" target="_blank" rel="noopener">Powered by Open Food Facts</a>
+  </div>
+  <p class="footer-copy">© CarbonScan 2026 · Made with 🌿 for the planet</p>
+</footer>
+
+</body>
+</html>
